@@ -1,0 +1,166 @@
+@font-face {
+  font-family: "Inter";
+  src: url('/src/assets/font/Inter-VariableFont_opsz\,wght.ttf') format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bebas";
+  src: url('/src/assets/font/BebasNeue-Regular.woff2') format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+    --color-dark: #000000;
+    --color-white: #FFFFFF;
+    --color-grey: #D3D3D3;
+    --color-orange: #FF8A00;
+
+    --font-size-text-h: 24px;
+    --font-size-text: 18px;
+
+    --border: 2px solid #D3D3D3;
+    --border-alternate: 1px solid #FF8A00;
+    --border-radius: 10px;
+    --border-radius-alternate: 5px;
+
+
+    --font-family: "Inter";
+    --font-weight-text: 500;
+    --font-weight-text-h: 700;
+
+    --transition: 0.5s;
+}
+
+body {
+    background-color: var(--color-white);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-text-h);
+    color: var(--color-dark);
+    font-size: var(--font-size-text-h);
+    background: url(/src/assets/img/background.jpg);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.accordion {
+    width: 1170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.accordion-head {
+    font-size: 60px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+
+.accordion-item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 770px;
+    height: auto;
+    background-color:var(--color-white);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: var(--border-radius);
+}
+
+.accordion-text.active {
+    padding: 0px 0px 20px 0px;
+    border-bottom: 2px solid var(--color-grey);
+    width: 100%;
+}
+
+.accordion-description {
+    display: none;
+    width: 770px;
+    font-size: var(--font-size-text);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+}
+
+.accordion-description.active {
+    display: block;
+    margin-top: 30px;
+    animation: descriptOpen 0.5s ease-in-out forwards;
+}
+
+.accordion-description.closing {
+    display: block;
+    animation: descriptClose 0.5s ease-in-out forwards;
+}
+
+@keyframes descriptOpen {
+    0% {
+        opacity: 0;
+        transform: translateY(-10);
+        max-height: 0;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 500px;
+    }
+}
+
+
+@keyframes descriptClose {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 500px;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10);
+        max-height: 0;
+    }
+}
+
+
+
+
+
+.accordion-button {
+    margin-top: 20px;
+    width: 135px;
+    height: 42px;
+    border: var(--border-alternate);
+    border-radius: var(--border-radius-alternate);
+    background-color: var(--color-orange);
+    color: var(--color-white);
+    font-size: 18px;
+
+}
+
+.accordion-icon {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    background: url(/src/assets/img/CheckMark.svg) no-repeat;
+    width: 25px;
+    height: 25px;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+}
+
+.accordion-icon.active {
+    transform: rotate(180deg);
+}
